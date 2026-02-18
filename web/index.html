@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>MoodMatch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+        }
+        
+        #loading {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .app-branding {
+            margin-bottom: 40px;
+        }
+        
+        .app-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 48px;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .app-title {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(to right, #ff6b6b, #ffa36c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .app-tagline {
+            font-size: 18px;
+            color: #8a8da1;
+            margin-bottom: 30px;
+        }
+        
+        .loading-info {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 30px 0;
+            max-width: 400px;
+            width: 90%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .weather-time {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .weather, .time {
+            text-align: center;
+        }
+        
+        .weather i, .time i {
+            font-size: 24px;
+            color: #ffa36c;
+            margin-bottom: 8px;
+        }
+        
+        .temp {
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .condition {
+            font-size: 14px;
+            color: #b0b3c1;
+        }
+        
+        .current-time {
+            font-size: 28px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 1px;
+        }
+        
+        .current-date {
+            font-size: 14px;
+            color: #b0b3c1;
+        }
+        
+        .language {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .spinner-container {
+            margin: 30px 0;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid #ff6b6b;
+            width: 50px;
+            height: 50px;
+            animation: spin 1.5s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-size: 18px;
+            margin-top: 20px;
+            color: #b0b3c1;
+        }
+        
+        .hint {
+            font-size: 14px;
+            color: #8a8da1;
+            margin-top: 40px;
+            max-width: 500px;
+            line-height: 1.5;
+        }
+        
+        #error {
+            display: none;
+            color: #ff6b6b;
+            padding: 40px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #error h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        #errorMessage {
+            margin-bottom: 25px;
+            color: #b0b3c1;
+            font-size: 16px;
+            max-width: 500px;
+        }
+        
+        #error button {
+            background: linear-gradient(to right, #ff6b6b, #ffa36c);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 20px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .app-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 36px;
+            }
+            
+            .app-title {
+                font-size: 32px;
+            }
+            
+            .app-tagline {
+                font-size: 16px;
+            }
+            
+            .temp, .current-time {
+                font-size: 24px;
+            }
+            
+            .loading-info {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen with Enhanced Design -->
+    <div id="loading">
+        <div class="app-branding">
+            <div class="app-icon">
+                <i class="fas fa-smile-beam"></i>
+            </div>
+            <div class="app-title">MoodMatch</div>
+            <div class="app-tagline">Entertainment & Lifestyle</div>
+        </div>
+        
+        <div class="loading-info">
+            <div class="weather-time">
+                <div class="weather">
+                    <i class="fas fa-cloud-sun"></i>
+                    <div class="temp">25°C</div>
+                    <div class="condition">Partly sunny</div>
+                </div>
+                
+                <div class="time">
+                    <i class="fas fa-clock"></i>
+                    <div id="currentTime" class="current-time">Loading...</div>
+                    <div id="currentDate" class="current-date">Loading...</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <div class="language">
+                    <i class="fas fa-globe"></i>
+                    <span>ENG INTL</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="spinner-container">
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="loading-text">Loading your personalized experience...</div>
+        
+        <div class="hint">
+            Select your current mood to get personalized recommendations for movies, music, games, and activities
+        </div>
+    </div>
+    
+    <!-- Error Screen -->
+    <div id="error">
+        <div class="app-icon" style="background: rgba(255, 107, 107, 0.2); color: #ff6b6b; margin-bottom: 20px;">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h3>Loading Error</h3>
+        <p id="errorMessage">Flutter failed to load. Check console for errors.</p>
+        <button onclick="location.reload()">Reload App</button>
+    </div>
+    
+    <script src="main.dart.js" type="application/javascript"></script>
+    
+    <script>
+        // Function to format time as "9:46 AM" exactly like in your image
+        function formatTime(date) {
+            let hours = date.getHours();
+            let minutes = date.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            
+            hours = hours % 12;
+            hours = hours ? hours : 12; // Convert 0 to 12
+            
+            // Ensure minutes are always two digits
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            
+            return `${hours}:${minutes} ${ampm}`;
+        }
+        
+        // Function to format date as "Feb 6, 2026" exactly like in your image
+        function formatDate(date) {
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const month = months[date.getMonth()];
+            const day = date.getDate();
+            const year = date.getFullYear();
+            
+            return `${month} ${day}, ${year}`;
+        }
+        
+        // Function to update the time display
+        function updateTimeDisplay() {
+            const now = new Date();
+            const timeElement = document.getElementById('currentTime');
+            const dateElement = document.getElementById('currentDate');
+            
+            if (timeElement) {
+                timeElement.textContent = formatTime(now);
+            }
+            
+            if (dateElement) {
+                dateElement.textContent = formatDate(now);
+            }
+            
+            // Log to console to verify it's working
+            console.log('Time updated:', formatTime(now), formatDate(now));
+        }
+        
+        // Function to initialize the real-time clock
+        function initClock() {
+            console.log('Initializing real-time clock...');
+            
+            // Update immediately
+            updateTimeDisplay();
+            
+            // Then update every minute (60000 milliseconds)
+            // This is better for performance than updating every second
+            setInterval(updateTimeDisplay, 60000);
+            
+            // Also update when the minute changes (to handle initial load timing)
+            const now = new Date();
+            const secondsUntilNextMinute = 60 - now.getSeconds();
+            setTimeout(function() {
+                updateTimeDisplay();
+                // Switch to regular minute updates
+                setInterval(updateTimeDisplay, 60000);
+            }, secondsUntilNextMinute * 1000);
+        }
+        
+        // Initialize when the page loads
+        window.addEventListener('load', function() {
+            console.log('Page loaded, initializing clock...');
+            initClock();
+            
+            // KEEPING YOUR EXISTING FLUTTER LOADING LOGIC
+            console.log('Waiting for Flutter...');
+            
+            // Hide loading after 3 seconds or when Flutter loads
+            setTimeout(() => {
+                const loading = document.getElementById('loading');
+                if (loading && loading.style.display !== 'none') {
+                    loading.style.display = 'none';
+                    document.getElementById('error').style.display = 'flex';
+                    document.getElementById('errorMessage').textContent = 
+                        'Flutter failed to load. Check console for errors.';
+                }
+            }, 3000);
+            
+            // Listen for errors
+            window.addEventListener('error', function(e) {
+                console.error('Page error:', e.error);
+            });
+        });
+        
+        // Also try to initialize on DOMContentLoaded as a fallback
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM ready, attempting to initialize clock...');
+            // We'll let window.load handle it to avoid conflicts
+        });
+        
+        // Quick test: manually trigger an update after 2 seconds to prove it works
+        setTimeout(function() {
+            console.log('2-second test: Time should update if working');
+            updateTimeDisplay();
+        }, 2000);
+        
+        // Log initial state
+        console.log('MoodMatch loading screen loaded successfully');
+        console.log('Current time should update every minute');
+    </script>
+</body>
+</html>
